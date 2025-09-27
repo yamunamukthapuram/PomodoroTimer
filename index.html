@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Pomodoro Timer</h1>
+    <button id="themeToggle">🌙 Dark Mode</button>
+  </header>
+
+  <main>
+    <div class="timer-container">
+      <div class="session-buttons">
+        <button class="session-btn active" data-type="Focus">Focus</button>
+        <button class="session-btn" data-type="Short Break">Short Break</button>
+        <button class="session-btn" data-type="Long Break">Long Break</button>
+      </div>
+      <h2 id="timer-label">Focus</h2>
+      <div class="timer-ring">
+        <svg width="150" height="150">
+          <circle cx="75" cy="75" r="70" stroke="#c1d3d4" stroke-width="10" fill="none"/>
+          <circle id="progress-ring" cx="75" cy="75" r="70" stroke="#f5e6d3" stroke-width="10" fill="none"
+                  stroke-dasharray="439.82" stroke-dashoffset="439.82" transform="rotate(-90 75 75)"/>
+        </svg>
+        <div id="timer">25:00</div>
+      </div>
+      <div class="controls">
+        <button id="startBtn">Start</button>
+        <button id="pauseBtn">Pause</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="tasks">
+      <h2>Tasks</h2>
+      <input type="text" id="taskInput" placeholder="Add a task...">
+      <select id="taskPriority">
+        <option value="High">High</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <button id="addTaskBtn">Add Task</button>
+      <ul id="taskList"></ul>
+    </div>
+
+    <div class="chart">
+      <h2>Session History</h2>
+      <canvas id="sessionChart"></canvas>
+    </div>
+  </main>
+
+  <!-- Reset Modal -->
+  <div id="resetModal" class="modal">
+    <div class="modal-content">
+      <h3>Set Reset Time</h3>
+      <input type="number" id="resetMinutes" placeholder="Minutes" min="0" max="60">
+      <input type="number" id="resetSeconds" placeholder="Seconds" min="0" max="59">
+      <div class="modal-actions">
+        <button id="confirmReset">Confirm</button>
+        <button id="cancelReset">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
